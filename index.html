@@ -1,0 +1,391 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2299.77">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;PDF Page Replacer&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: Arial, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f5f7fb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #1f2937;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.wrap {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 900px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 6px 18px rgba(0,0,0,0.06);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 0 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>p {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #4b5563;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.grid {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: 1fr 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>label {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input[type="file"], textarea {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #d1d5db;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>textarea {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 180px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>resize: vertical;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.help {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f3f4f6;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>white-space: pre-wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #374151;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.buttons {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button, .download-link {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button.primary {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #111827;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button.secondary, .download-link {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #e5e7eb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #111827;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.message {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.message.error {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #fee2e2;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #991b1b;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.message.success {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #dcfce7;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #166534;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.filename {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #6b7280;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 700px) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.grid {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>grid-template-columns: 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;PDF Page Replacer&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Upload your main PDF and a second PDF with replacement pages, then enter which pages to swap.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="basePdf"&gt;Main PDF&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="basePdf" type="file" accept="application/pdf" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="baseName" class="filename"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="replacementPdf"&gt;Replacement PDF&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="replacementPdf" type="file" accept="application/pdf" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="replacementName" class="filename"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label for="mapping"&gt;Page Mapping&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;textarea id="mapping"&gt;2:1</p>
+<p class="p1">5-7:1-3&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="help"&gt;Use one replacement per line.</p>
+<p class="p2"><br></p>
+<p class="p1">Single page:</p>
+<p class="p1">2:1</p>
+<p class="p1">This replaces page 2 in the main PDF with page 1 from the replacement PDF.</p>
+<p class="p2"><br></p>
+<p class="p1">Multiple pages:</p>
+<p class="p1">5-7:1-3</p>
+<p class="p1">This replaces pages 5, 6, 7 in the main PDF with pages 1, 2, 3 from the replacement PDF.</p>
+<p class="p2"><br></p>
+<p class="p1">More examples:</p>
+<p class="p1">10:4</p>
+<p class="p1">12-14:8-10</p>
+<p class="p2"><br></p>
+<p class="p1">Do not type words like base_page or replacement_page in the box.&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="message" class="message"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="buttons"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="replaceBtn" class="primary"&gt;Replace Pages&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="resetBtn" class="secondary"&gt;Reset&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a id="downloadBtn" class="download-link" style="display:none;" download&gt;Download Updated PDF&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const { PDFDocument } = PDFLib;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const basePdfInput = document.getElementById('basePdf');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const replacementPdfInput = document.getElementById('replacementPdf');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mappingInput = document.getElementById('mapping');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const replaceBtn = document.getElementById('replaceBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const resetBtn = document.getElementById('resetBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const messageBox = document.getElementById('message');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const downloadBtn = document.getElementById('downloadBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const baseName = document.getElementById('baseName');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const replacementName = document.getElementById('replacementName');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let outputUrl = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function showMessage(text, type) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>messageBox.textContent = text;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>messageBox.className = 'message ' + type;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function clearMessage() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>messageBox.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>messageBox.className = 'message';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function expandRange(value) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const trimmed = value.trim();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (/^\d+$/.test(trimmed)) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const num = Number(trimmed);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (num &lt; 1) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>throw new Error(`Invalid page number: "${value}". Page numbers must be 1 or greater.`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return [num];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rangeMatch = trimmed.match(/^(\d+)\s*-\s*(\d+)$/);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!rangeMatch) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>throw new Error(`Invalid page format: "${value}". Use a single page like 2 or a range like 5-7.`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const start = Number(rangeMatch[1]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const end = Number(rangeMatch[2]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (start &lt; 1 || end &lt; 1) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>throw new Error(`Invalid page format: "${value}". Page numbers must be 1 or greater.`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (end &lt; start) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>throw new Error(`Invalid range: "${value}". The end page must be greater than or equal to the start page.`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return Array.from({ length: end - start + 1 }, (_, i) =&gt; start + i);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function parseMapping(text) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lines = text</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.split('\n')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.map(line =&gt; line.trim())</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter(Boolean);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lines.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>throw new Error('Add at least one page mapping.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const mapping = {};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (const line of lines) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const parts = line.split(':').map(p =&gt; p.trim());</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (parts.length !== 2) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>throw new Error(`Invalid line: "${line}". Use base:replacement format.`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const basePages = expandRange(parts[0]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const replacementPages = expandRange(parts[1]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (basePages.length !== replacementPages.length) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>throw new Error(`Invalid line: "${line}". Page ranges must contain the same number of pages.`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; basePages.length; i += 1) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mapping[basePages[i]] = replacementPages[i];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return mapping;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function replacePages() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>clearMessage();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>downloadBtn.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>downloadBtn.removeAttribute('href');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>downloadBtn.removeAttribute('download');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const baseFile = basePdfInput.files[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const replacementFile = replacementPdfInput.files[0];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!baseFile || !replacementFile) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showMessage('Please upload both the main PDF and the replacement PDF.', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>replaceBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>replaceBtn.textContent = 'Processing...';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const pageMap = parseMapping(mappingInput.value);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const [baseBytes, replacementBytes] = await Promise.all([</p>
+<p class="p1"><span class="Apple-converted-space">          </span>baseFile.arrayBuffer(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>replacementFile.arrayBuffer()</p>
+<p class="p1"><span class="Apple-converted-space">        </span>]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const basePdf = await PDFDocument.load(baseBytes);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const replacementPdf = await PDFDocument.load(replacementBytes);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const outputPdf = await PDFDocument.create();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const basePageCount = basePdf.getPageCount();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const replacementPageCount = replacementPdf.getPageCount();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (const [basePageString, replacementPage] of Object.entries(pageMap)) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const basePage = Number(basePageString);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (basePage &gt; basePageCount) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>throw new Error(`Base page ${basePage} is out of range. Main PDF has ${basePageCount} pages.`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (replacementPage &gt; replacementPageCount) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>throw new Error(`Replacement page ${replacementPage} is out of range. Replacement PDF has ${replacementPageCount} pages.`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; basePageCount; i += 1) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const basePageNumber = i + 1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const replacementPageNumber = pageMap[basePageNumber];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (replacementPageNumber) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const copiedPages = await outputPdf.copyPages(replacementPdf, [replacementPageNumber - 1]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outputPdf.addPage(copiedPages[0]);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const copiedPages = await outputPdf.copyPages(basePdf, [i]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outputPdf.addPage(copiedPages[0]);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const outputBytes = await outputPdf.save({ useObjectStreams: false });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const blob = new Blob([outputBytes], { type: 'application/pdf' });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (outputUrl) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>URL.revokeObjectURL(outputUrl);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>outputUrl = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const cleanName = baseFile.name.replace(/\.pdf$/i, '');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const fileName = `${cleanName}_updated.pdf`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>downloadBtn.href = outputUrl;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>downloadBtn.download = fileName;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>downloadBtn.style.display = 'inline-block';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>downloadBtn.textContent = 'Download Updated PDF';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const tempLink = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tempLink.href = outputUrl;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tempLink.download = fileName;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tempLink.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.body.appendChild(tempLink);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tempLink.click();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tempLink.remove();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>showMessage('Done. If the download did not start automatically, click Download Updated PDF.', 'success');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showMessage(error.message || 'Something went wrong while replacing pages.', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>replaceBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>replaceBtn.textContent = 'Replace Pages';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function resetAll() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>basePdfInput.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>replacementPdfInput.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>mappingInput.value = '2:1\n5-7:1-3';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>baseName.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>replacementName.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>clearMessage();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>downloadBtn.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>downloadBtn.removeAttribute('href');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>downloadBtn.removeAttribute('download');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (outputUrl) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>URL.revokeObjectURL(outputUrl);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>outputUrl = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>basePdfInput.addEventListener('change', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>baseName.textContent = basePdfInput.files[0] ? basePdfInput.files[0].name : '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>replacementPdfInput.addEventListener('change', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>replacementName.textContent = replacementPdfInput.files[0] ? replacementPdfInput.files[0].name : '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>replaceBtn.addEventListener('click', replacePages);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resetBtn.addEventListener('click', resetAll);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
